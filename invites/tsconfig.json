@@ -1,0 +1,14 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true,
+		// All source is TypeScript. Without this, the type check follows
+		// worker-configuration.d.ts into the built Worker's generated JavaScript.
+		"checkJs": false,
+		"types": [
+			"$app/types",
+			"./worker-configuration.d.ts"
+		]
+	},
+	"include": ["src", "vite.config.ts"]
+}

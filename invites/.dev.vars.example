@@ -1,0 +1,4 @@
+ADMIN_PASSWORD=change-me-locally
+# A Fastmail API token with mail and email submission access. Sends real
+# email, so use it locally only when you mean to.
+fastmail_jmap_send=

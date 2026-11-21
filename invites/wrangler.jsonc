@@ -1,0 +1,47 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "invites",
+	"compatibility_date": "2026-11-08",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	// The app is served from www.jeremiahlee.com/invites. These routes run in
+	// front of the Cloudflare Pages site on the same zone, so the rest of the
+	// site is untouched.
+	"routes": [
+		{ "pattern": "www.jeremiahlee.com/invites", "zone_name": "jeremiahlee.com" },
+		{ "pattern": "www.jeremiahlee.com/invites/*", "zone_name": "jeremiahlee.com" }
+	],
+	"workers_dev": false,
+	"preview_urls": false,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "invites",
+			"database_id": "334ff21e-e21f-499e-9ce1-fa3a8881ae1c",
+			"migrations_dir": "migrations"
+		}
+	],
+	// Photos and videos guests upload to galleries. Create the bucket once with
+	// `npx wrangler r2 bucket create invites-media`. It is not public: the
+	// Worker serves each file only to guests allowed to see it.
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "invites-media"
+		}
+	],
+	"vars": {
+		"ADMIN_USERNAME": "ja"
+	},
+	// Set with `npx wrangler secret put ADMIN_PASSWORD`. For local development,
+	// put it in .dev.vars (see .dev.vars.example).
+	// fastmail_jmap_send is a Fastmail API token (JMAP) the admin uses to email
+	// guests their calendar files. Set it with `npx wrangler secret put fastmail_jmap_send`.
+	"secrets": {
+		"required": ["ADMIN_PASSWORD", "fastmail_jmap_send"]
+	}
+}
