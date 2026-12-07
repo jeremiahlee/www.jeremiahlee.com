@@ -1,0 +1,242 @@
+---
+date: "2026-07-10T12:00:00+02:00"
+updated: "2026-12-07T11:36:55+0100"
+title: "ELFA @ DWeb Camp 2026"
+excerpt: "An early plan from the ELFA Consortium to build an end-to-end encrypted, local-first office suite on NextGraph."
+excerptImage: "slide-13.png"
+layout: "presentation.hbs"
+tags:
+  - "posts"
+  - "conferenceTalk"
+  - "technology"
+---
+
+<div id="introduction" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#introduction"><img src="/posts/dweb-elfa/slide-1.png" loading="lazy" alt="ELFA: encrypted local-first applications"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p class="italic">This is an adaptation of my presentation at <a href="https://2026.dwebcamp.org/">DWeb Camp</a> on July 10, 2026, in Alte Hölle, Deutschland.</p>
+		<p>Today, I am sharing an early plan from the ELFA Consortium to create a new office suite. It uses Web technologies, but works equally well offline. It stores data locally and can also sync data across your devices. It supports both real-time and asynchronous multi-user collaboration. It uses NextGraph to be pragmatically peer-to-peer with a cloud-assist and end-to-end encrypted.</p>
+	</div>
+</div>
+
+<h2 id="local-first">My journey to “local-first”</h2>
+
+<div id="fitbit" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#fitbit"><img src="/posts/dweb-elfa/slide-2.png" loading="lazy" alt="3 photos: a newsclip of President Obama wearing a Fitbit smart watch; a turquoise blue lake in Banff, Canada; and the Fitbit app running on a smartphone"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>Applications built with these claims have been coming for a long time.</p>
+		<p>Years ago, I worked at Fitbit, the wearable health and fitness device company. One day I went hiking in Banff, Canada with one of Fitbit’s first smart watches that recorded heart rate, GPS, and a bunch of other data. The watch used my iPhone as a Bluetooth LE-to-HTTP proxy to upload data to Fitbit’s servers. The data would be processed and then downloaded back to my iPhone as JSON data suitable for use by the Fitbit app.</p>
+		<p>However, there was only one bar of cellular service in Banff. The connection was so slow that the uploads timed out before finishing. I couldn’t see my data until I got back to civilization. Turns out, smart devices were not-so-smart when the Internet connection was poor.</p>
+		<p>By the time I returned to work from my vacation, I had a big proposal ready to pitch to Fitbit’s architects of how to shift the processing logic from the servers to the iPhone and use the server just as a cloud backup of the data. It was a radical idea at the time. My manager understood the benefits, but felt that it was too large and too high-risk of a change to prioritize.</p>
+	</div>
+</div>
+
+<div id="infrustration" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#infrustration"><img src="/posts/dweb-elfa/slide-3.png" loading="lazy" alt="Cloud infrastructure with “frastructure” crossed out and replaced with “frustration”. Screenshot of tweet complaining about AWS US-EAST-1 region having an outage and nothing in a smart home working. Screenshot of news story about Wyze security cameras showing 13,000 customers each others’ data."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>Fitbit’s cloud dependency was not the only cloud dependency that bothered me. The more smart devices I added to my home, the more encounters I had with cloud <em>infrustration</em>.</p>
+		<ul>
+			<li>AWS US-EAST-1 outages</li>
+			<li>Philips selling Hue to some company made its local-first light bulbs require a cloud service</li>
+			<li>several companies’ inadequate internal security controls giving employees unlimited access to customers’ devices</li>
+		</ul>
+	</div>
+</div>
+
+<div id="leaf" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#leaf"><img src="/posts/dweb-elfa/slide-4b.png" loading="lazy" alt="Screenshot of LeafComputing.net. The LEAF software architecture describes software that is… Local: application logic happens on devices within the user’s control and their data is stored without them needing to trust another party. Encrypted: data is cryptographically protected on devices within users’ control. Autonomous: as little reliance as is possible and practical on external sources for capabilities. Federated: prioritizes interoperability of capabilities and data portability for the user’s benefit."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>I dusted off my Fitbit pitch, updated it with my interests in end-to-end encryption and the federated model of the social web, and named it “LEAF computing” for local, end-to-end encrypted, autonomous, federated.</p>
+		<p><a href="https://www.jeremiahlee.com/posts/leaf-computing/">Several conferences</a> invited me to talk about it—and I was no longer alone in thinking about the cloud’s problems! Other people arrived at similar conclusions. They had catchier names like “offline first” and “local first”. They focused on software-as-a-service problems, which were relevant to more people than my smart device and IoT framing.</p>
+	</div>
+</div>
+
+<h2 id="p2p-protocols">The pending promise of peer-to-peer protocols</h2>
+
+<div id="nextgraph" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#nextgraph"><img src="/posts/dweb-elfa/slide-5b.png" loading="lazy" alt="Screenshot of nextgraph.org. Build local-first and decentralized apps. Based on CRDTs, NextGraph brings about the convergence between P2P and Semantic Web, towards a secure and privacy-preserving cloud."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>These folks introduced me to emerging peer-to-peer networking and data synchronization protocols. There were so many! I started researching and trying to prototype with them. While exciting, I quickly learned that we were in the early days of this kind of technology.</p>
+		<p>I found 3 categories of P2P tools:</p>
+		<ol>
+			<li>Some looked great, but were recently abandoned because the venture capital or the cryptocurrency funding their work ended.</li>
+			<li>Some didn’t have a way to fully delete data because they used an append-only log.</li>
+			<li>Some were impressively thoughtful in their API design, but didn’t have a feature-complete implementation.</li>
+		</ol>
+		<p>I admire the people doing this hard work, but I didn’t want to build peer-to-peer protocols. I just wanted to build an awesome product that could use them. I wrote a blog post of my findings with the hope that my product requirements would help protocol people in their work.</p>
+		<p>And it worked! That blog post led to many productive conversations. Those conversations eventually led to NextGraph becoming the first protocol with an implementation to meet my product requirements.</p>
+		<p>Niko, the creator of NextGraph, was chatting with several other product developers with similar problems. Eventually, he introduced us to each other and convinced us to form a consortium to apply for a European Commission grant. We decided to build something we all agreed was needed and that the sum of all our efforts would be greater than the individual parts.</p>
+	</div>
+</div>
+
+<h2 id="vision">A vision for cloudless collaboration</h2>
+
+<div id="consortium" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#consortium"><img src="/posts/dweb-elfa/slide-6b.png" loading="lazy" alt="Consortium Partners. Logos of 9 organizations: CrabNebula Ltd. (Coordinator and subgranting), NextGraph (Sync protocol &amp; local-first engine), Ura Design (Product design lead), IronCalc (Spreadsheet engine), OpenBlocks (BlockNote editor), Ananas Teknik (Social networks), Ontola (Database apps), XWiki (CryptPad interoperability), Danube Tech (DID specification and standards)"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>ELFA is a consortium of 9 organizations. We are building a suite of digital collaboration and office productivity apps. It will store data locally in interoperable formats, enable real-time collaboration when online, and continue to work when you’re offline. Data is synced between devices you control instead of stored in the cloud. It’s released under free/libre and open source licenses.</p>
+		<p>We are not starting from zero. Some of the consortium members already had standalone products or widely-used components.</p>
+	</div>
+</div>
+
+<div id="blocknote" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<video src="/posts/dweb-elfa/slide-7.mp4" controls muted loop playsinline preload="metadata">
+			Your browser doesn't support embedded videos, but you can <a href="/posts/dweb-elfa/slide-7.mp4">download it</a> and watch it with your favorite video player.
+		</video>
+	</div>
+	<div class="md:w-1/2">
+		<p>For example, <a href="https://www.blocknotejs.org/">BlockNote</a> is a Notion-like text editor that supports multi-user editing. It’s already better than Google Docs and Microsoft Word and it has slash commands for extensibility.</p>
+	</div>
+</div>
+
+<div id="ironcalc" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#ironcalc"><img src="/posts/dweb-elfa/slide-8.png" loading="lazy" alt="Screenshot of IronCalc in typical spreadsheet mode and in headless, code-only mode."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p><a href="https://www.ironcalc.com/">IronCalc</a> is a spreadsheet engine that can be embedded if you want something like Google Sheets or Microsoft Excel. It can also be used for headless calculations.</p>
+	</div>
+</div>
+
+<div id="cryptpad" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#cryptpad"><img src="/posts/dweb-elfa/slide-9b.png" loading="lazy" alt="Screenshot of cryptpad.org. Collaboration and privacy: yes, you can have both. The CryptDrive app shows options to create a folder, code/Markdown, diagram, document, form, kanban, Markdown slides, presentation, rich text, spreadsheet, or whiteboard."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p><a href="https://cryptpad.org/">CryptPad</a> is an existing productivity suite that will not be part of ELFA’s suite, but instead will help us prove federated interoperability. They’ve also been doing this for a long time and I appreciate the wisdom they bring.</p>
+	</div>
+</div>
+
+<div id="funding" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#funding"><img src="/posts/dweb-elfa/slide-10.png" loading="lazy" alt="Open Internet Stack. ELFA receives financial support from the European Commission's Open Internet Stack initiative, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 101298715."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>Why a consortium? Because that’s how European Commission grants work. In January, we collectively received €3 million to build a next-generation productivity suite over the next 3 years. We started working on the grant scope in June 2026.</p>
+	</div>
+</div>
+
+<div id="suite" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#suite"><img src="/posts/dweb-elfa/slide-11b.png" loading="lazy" alt="Docs: Collaborative editing with real-time sync and rich text features; Spreadsheet: High-performance calculation engine running at native speed; Email: Secure messaging with end-to-end encryption by default; Calendar: Team scheduling and event management with offline support; Contacts: Unified address book that respects your privacy; Social: Private and decentralized social network with Web of Trust; Chat: Real-time instant messaging with end-to-end encryption; Meet: Peer-to-peer video and audio calls for your teams and contacts; Translate: Translate all the content in your documents and chat, locally; Video: Share videos and streams with everyone; Photo: Share your photo albums with your contacts and with the world; Drive: Encrypted file storage and sharing without metadata leaks; Form: Form and Survey with security and privacy; Table: Manage your data with ease, collaborate, integrate with other apps; Project: Manage your projects with tasks, kanban, gantt and your whole team; VR/XR: Access Virtual Worlds in a decentralized and private environment"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>ELFA’s suite will contain the functionality you expect from other office software: documents, spreadsheets, forms, databases, email, calendar, contacts, chat, video meetings.</p>
+	</div>
+</div>
+
+<div id="why" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#why"><img src="/posts/dweb-elfa/slide-12.png" loading="lazy" alt="…but why another office suite? Gen 1: functional: Microsoft Office. Gen 2: collaborative*: Google Workspace. Gen 3: user-centered: Airtable, Linear, Notion, Slack…"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>But why would the European Commission fund yet another FLOSS office suite? Well, we think we can do something that’s only free and open source and peer-to-peer and end-to-end encrypted, but also just fucking better. We think of productivity software as having 3 generations so far.</p>
+		<p>1st generation: Microsoft Office provided a digital analog to physical records: a Word Doc is the size of a piece of paper. Excel mirrored accounting ledgers.</p>
+		<p>2nd generation: Google Docs and Sheets showed us that real-time collaboration and not having to send files back-and-forth were time-saving features.</p>
+		<p>3rd generation: Notion and Airtable reimagined digital collaboration. Like Google Docs, they started with multi-user, real-time collaboration with data saved in the cloud. The innovation was experiential. They removed the constraints of a printed page and PDF export. They optimized for the screen and interaction instead of static state. Data could be pulled in from sources dynamically and connected across different presentations.</p>
+	</div>
+</div>
+
+<div id="floss-counterparts" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#floss-counterparts"><img src="/posts/dweb-elfa/slide-13.png" loading="lazy" alt="Microsoft Office : LibreOffice :: Google Workspace : OnlyOffice :: Airtable, Notion, et al : ELFA Suite"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>Each of the generations has had a free/libre and open source counterpart. We gained better UX with each progression, but we lost offline access, control of our data, and optionality from native data portability. The ELFA Consortium is trying to change that.</p>
+	</div>
+</div>
+
+<div id="holistic-ux" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#holistic-ux"><img src="/posts/dweb-elfa/slide-14.png" loading="lazy" alt="Shared UI → Shared UX → Holistic UX"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>We’re trying to do better than bundling a bunch of FLOSS apps together with single-sign-on and a Kubernetes Helm Chart to deploy. We also want to do better than sharing the same UI components. We want a holistic UX where the apps read and write data in shared schemas and can provide components of their own that can embed either their presentation or functional capabilities.</p>
+	</div>
+</div>
+
+<div id="stress-test" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#stress-test"><img src="/posts/dweb-elfa/slide-15.png" loading="lazy" alt="ELFA is a stress test of NextGraph."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>ELFA’s suite is a stress test of the NextGraph protocol and reference implementation. We have real product requirements and target users who don’t care about the P2P nerd details. They just want to securely collaborate with others while not depending on a Big Tech Cloud.</p>
+		<p>In January 2026, every government agency in Europe realized that their dependence on US-owned companies’ infrastructure was a national security risk if the US invaded Greenland and sanctioned countries that defended it, <a href="https://www.pbs.org/newshour/nation/european-leaders-warn-of-downward-spiral-as-trump-threatens-tariffs-over-greenland">as it threatened</a>.</p>
+	</div>
+</div>
+
+<h2 id="nextgraph-enables">What NextGraph enables</h2>
+
+<div id="what-is-nextgraph" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#what-is-nextgraph"><img src="/posts/dweb-elfa/slide-16.png" loading="lazy" alt="NextGraph provides binary, CRDT, and RDF data storage; peer-to-peer sync with cloud assist; end-to-end encryption; access controls"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>So what exactly is NextGraph? It’s an end-to-end encrypted syncing database. It uses “brokers” or “relays” for a cloud assist when P2P connections can’t be established directly. The data can be binary files (BLOBs), conflict-free replicated data types (CRDTs), or Resource Description Framework (RDF) documents.</p>
+	</div>
+</div>
+
+<div id="pojos" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#pojos"><img src="/posts/dweb-elfa/slide-17b.png" loading="lazy" alt="TS Type Definition. TypeScript interfaces for an Expense (title, totalPrice, dateOfPurchase, expenseCategory, and paymentStatus) and an ExpenseCategory (categoryName). Each has @graph, @id, and @type properties with RDF IRIs. An arrow links the expenseCategory property to the ExpenseCategory interface."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>What if you’re like me—an app developer who just wants a nice way to take my plain ol’ JavaScript Objects and not deal with whatever RDF is?</p>
+	</div>
+</div>
+
+<div id="stack" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#stack"><img src="/posts/dweb-elfa/slide-18.png" loading="lazy" alt="Title: NextGraph stack. 5 layers. Top layer: NG ecosystem: apps like ELFA productivity suite &amp; protocol bridges. Second layer down: NG framework: common features &amp; facilities. Third layer down: NG SDK: build web &amp; native apps, services. Fourth layer down: NG protocol &amp; NG engine: E2EE sync database. Bottom layer: NG open platform: a federation of brokers."></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>Fortunately, the NextGraph reference implementation covers more than just the protocol. There are “raw” APIs to subscribe, update CRDT binary blobs, or RDF triples. There are ORM APIs that can bind your POJOs (plain ol’ JavaScript Objects) to reactive frontend components. There are SDKs for TypeScript, Rust, and Python. There are SDKs for web frontend frameworks Svelte, Vue, and React.</p>
+	</div>
+</div>
+
+<div id="features" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#features"><img src="/posts/dweb-elfa/slide-19.png" loading="lazy" alt="Other NextGraph things I actually care about: group permissions; history, time travel; search: full text, compound indexes; comments and chat; notifications with OS integration"></a>
+        <a href="#details"><img src="/posts/dweb-elfa/slide-20.png" loading="lazy" alt="Some more details: CRDT: any kind, but currently: Yjs, Automerge; Binary: streaming, content addressing, chunking; RDF: W3C standard triples, SPARQL; DID (Decentralized Identifiers): did:ng: to link and reference other documents with automatic joins / no foreign key; WASM, Tauri for native apps; Brokers as bridges (I/JMAP, ActivityPub, Matrix)"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>As an app developer, here are some of the other NextGraph features I care about.</p>
+	</div>
+</div>
+
+<h2 id="together">“If you want to go far, go together.”</h2>
+
+<div id="roadmap" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#roadmap"><img src="/posts/dweb-elfa/slide-21.png" loading="lazy" alt="Roadmap: alpha release in 2027-01; beta release in 2027-12; v1.0 in 2028-06"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>The ELFA Consortium started its collaboration in June 2026. We intend to release a stable v1.0 within 2 years, with several pre-releases along the way.</p>
+		<p>We’re not starting from zero. Our partners have mature components. Bringing them together with a common user interface, interaction patterns, and integrated capabilities is the hard work ahead of us. We want to win people over from Big Tech with our user experience first and our better technical architecture second.</p>
+	</div>
+</div>
+
+<div id="call-for-proposals" class="container mx-auto md:flex pb-4">
+	<div class="pb-4 md:pb-0 md:w-1/2 md:pr-4">
+		<a href="#call-for-proposals"><img src="/posts/dweb-elfa/slide-22.png" loading="lazy" alt="Want to build with us? Call for proposals up to €50k opens January 2027"></a>
+	</div>
+	<div class="md:w-1/2">
+		<p>As part of our grant from the European Commission's Open Internet Stack initiative, we are able to provide grants to developers outside of our consortium. Follow us <a href="https://fosstodon.org/@elfa">on the social web</a> or <a href="https://elfaconsortium.eu/">sign up for our email list</a> to learn more about the call for proposals.</p>
+	</div>
+</div>
+
+<p><a href="https://www.badgeai.org/about">T-AI-0</a>: Human Only. Exclusively human creation without AI.</p>
+<meta name="AI-Usage-Text" content="T-AI-0">
